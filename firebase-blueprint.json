@@ -1,0 +1,48 @@
+{
+  "entities": {
+    "ScanResult": {
+      "title": "Scan Result",
+      "description": "Details of a product scan analysis",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "timestamp": { "type": "integer" },
+        "productName": { "type": "string" },
+        "image": { "type": "string", "description": "Base64 or URL of the scanned image" },
+        "safetyScore": { "type": "integer" },
+        "riskLevel": { "type": "string", "enum": ["safe", "moderate", "high"] },
+        "substancesFound": {
+          "type": "array",
+          "items": { "type": "object" }
+        },
+        "explanation": { "type": "string" },
+        "alternatives": { "type": "array", "items": { "type": "string" } },
+        "packagingCondition": { "type": "object" }
+      },
+      "required": ["userId", "timestamp", "productName", "safetyScore", "riskLevel"]
+    },
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "User preferences and meta information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "language": { "type": "string", "enum": ["en", "fr", "ar"] }
+      },
+      "required": ["uid", "email"]
+    }
+  },
+  "firestore": {
+    "scans/{scanId}": {
+      "schema": "ScanResult",
+      "description": "Collection of all product scans"
+    },
+    "users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Individual user settings"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Remix: Remix: SafePack AI",
+  "description": "AI-powered packaging analysis for toxic risk detection and safety scoring.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "Vision AI",
+    "Toxicology Analysis",
+    "Multilingual Support"
+  ]
+}
