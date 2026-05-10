@@ -1,7 +1,7 @@
 import { GoogleGenAI, Type } from "@google/genai";
 import { ScanResult, RiskLevel } from "../types";
 
-const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+const ai = new GoogleGenAI({ apiKey: "AIzaSyAc2ki0s3nedEoGpc-dzcd7Sn4TWSwNwFQ" });
 
 export const analyzePackaging = async (imageBase64: string, language: string = 'fr'): Promise<ScanResult> => {
   const modelName = "gemini-2.0-flash"; // Using 2.0-flash which is extremely reliable for vision + JSON
